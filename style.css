@@ -60,12 +60,13 @@ body {
 }
 
 #heart-text {
-    position: relative; /* Changed from absolute to relative to stack below images */
-    font-size: 2.8rem;
+    position: relative;
+    font-size: clamp(1.4rem, 5vw, 2.8rem);
     font-weight: 600;
     color: #fecdd3;
     text-align: center;
-    width: 70%;
+    width: 90%;
+    max-width: 800px;
     z-index: 10;
     opacity: 0;
     text-shadow: 0 0 15px rgba(244, 63, 94, 0.8), 0 0 30px rgba(244, 63, 94, 0.4);
@@ -83,12 +84,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 30px;
-    margin-bottom: 40px;
+    gap: clamp(10px, 4vw, 30px);
+    margin-bottom: clamp(20px, 5vh, 40px);
     z-index: 20;
     opacity: 0;
     transition: opacity 2.5s ease-in-out, transform 2.5s ease-out;
     transform: translateY(30px);
+    width: 100%;
+    padding: 0 20px;
 }
 
 #picture-container.show {
@@ -97,14 +100,14 @@ body {
 }
 
 .love-pic {
-    width: 200px;
-    height: 250px;
+    width: clamp(100px, 25vw, 200px);
+    height: clamp(125px, 31vw, 250px);
     object-fit: cover;
     border-radius: 10px;
-    border: 6px solid rgba(255, 255, 255, 0.9); /* Polaroid-like white border */
+    border: clamp(3px, 1vw, 6px) solid rgba(255, 255, 255, 0.9);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(244, 63, 94, 0.3);
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
-    background-color: #333; /* Fallback color for empty img */
+    background-color: #333;
 }
 
 /* Tilted polaroid effect */
@@ -130,15 +133,15 @@ body {
 
 #credits {
     position: absolute;
-    top: 20px;
-    right: 30px;
-    font-size: 1.2rem;
+    top: clamp(10px, 3vh, 20px);
+    right: clamp(15px, 4vw, 30px);
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
     color: rgba(255, 255, 255, 0.6);
     font-weight: 300;
     font-style: italic;
     opacity: 0;
     transition: opacity 2.5s ease-in-out;
-    z-index: 50; /* Ensure it stays above other elements */
+    z-index: 50;
     letter-spacing: 1px;
 }
 
@@ -154,18 +157,18 @@ body {
 }
 
 .premium-title {
-    font-size: 4rem;
+    font-size: clamp(2.5rem, 8vw, 4rem);
     font-weight: 600;
     margin-bottom: 0.5rem;
     letter-spacing: -2px;
-    background: linear-gradient(to right, #fecdd3, #fda4af, #fca5a5); /* Pink/Red hue title for heart theme */
+    background: linear-gradient(to right, #fecdd3, #fda4af, #fca5a5);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .premium-subtitle {
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 3vw, 1.2rem);
     color: #cbd5e1;
     margin-bottom: 3rem;
     font-weight: 300;
@@ -174,9 +177,9 @@ body {
 .glass-button {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    padding: 1.5rem 4rem;
+    padding: clamp(1rem, 2vh, 1.5rem) clamp(2rem, 5vw, 4.2rem);
     color: white;
-    font-size: 1.5rem;
+    font-size: clamp(1rem, 4vw, 1.5rem);
     border-radius: 50px;
     cursor: pointer;
     backdrop-filter: blur(15px);
